@@ -1,0 +1,38 @@
+{
+  "name": "polit",
+  "productName": "Polit",
+  "version": "0.1.0",
+  "description": "Polit - neteja i optimitza el teu PC",
+  "author": "Polit",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cat.polit.app",
+    "productName": "Polit",
+    "copyright": "Polit",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "renderer/**/*", "package.json"],
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Polit",
+      "artifactName": "Polit-Installador-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Polit-Portable-${version}.${ext}"
+    }
+  }
+}
